@@ -105,6 +105,14 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 .st b{display:block;font-family:Sora,Inter,sans-serif}.st span{color:var(--muted);font-size:15px}
 
 h1,h2,.logo,.chip{font-family:Sora,Inter,system-ui,sans-serif}
+/* Zľavy */
+.zl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.zl{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pink);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.zl h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.zl-l{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.zl-c{margin:0;font-size:15px;color:var(--ink)}
+.zl-w{display:inline-block;font-weight:600;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:10px;color:var(--green);background:rgba(76,154,42,.14)}
+
 @media(max-width:640px){nav{display:flex}}
 
 /* Skript hovoru */
@@ -235,6 +243,7 @@ h1,h2,.logo,.chip{font-family:Sora,Inter,system-ui,sans-serif}
       <a onclick="switchTab('hovor')" id="nav-hovor">Skript hovoru</a>
       <a onclick="switchTab('sablony')" id="nav-sablony">Šablóny</a>
       <a onclick="switchTab('majetok')" id="nav-majetok">Majetok</a>
+      <a onclick="switchTab('zlavy')" id="nav-zlavy">Zľavy</a>
       <a onclick="switchTab('dokumenty')" id="nav-dokumenty">Dokumenty</a>
     </nav>
     <button type="button" class="tl-btn" id="lang-btn" data-notr style="margin-left:auto">Preložiť do češtiny</button>
@@ -251,6 +260,7 @@ h1,h2,.logo,.chip{font-family:Sora,Inter,system-ui,sans-serif}
 <button type="button" id="side-hovor" onclick="switchTab('hovor')"><span class="si">🎯</span>Skript hovoru</button>
 <button type="button" id="side-sablony" onclick="switchTab('sablony')"><span class="si">✉</span>Šablóny</button>
 <button type="button" id="side-majetok" onclick="switchTab('majetok')"><span class="si">🏠</span>Majetok</button>
+<button type="button" id="side-zlavy" onclick="switchTab('zlavy')"><span class="si">🏷</span>Zľavy</button>
 <button type="button" id="side-dokumenty" onclick="switchTab('dokumenty')"><span class="si">📁</span>Dokumenty</button>
 </aside>
 
@@ -546,6 +556,18 @@ S pozdravom</div></div>
         <div class="card" data-s="domácnosť vybavenie nábytok elektro"><h3>Poistenie domácnosti</h3><p>Kryje vybavenie vnútri: nábytok, elektro, oblečenie, športové veci.</p></div>
         <div class="card" data-s="zodpovednosť škoda cudzí sused"><h3>Poistenie zodpovednosti</h3><p>Platí, keď klient neúmyselne spôsobí škodu niekomu inému, napríklad zatečie sused.</p></div>
         <div class="card" data-s="podpoistenie suma hodnota"><h3>Podpoistenie</h3><p>Dom je poistený na nižšiu sumu, než je jeho reálna hodnota. Pri škode potom klient nedostane plná náhradu.</p></div>
+      </div>
+    </div>
+
+    <!-- TAB: ZĽAVY -->
+    <div id="tab-zlavy" class="tab-page">
+      <h2>Zľavy podľa poisťovní</h2>
+      <p class="sub">Za akých podmienok možno uplatniť zľavu a kde sa v systéme zadáva.</p>
+      <div class="zl-grid">
+        <div class="zl" data-s="zľava zľavy kooperativa senior 65 rodné číslo"><h3>Kooperativa</h3><div><span class="zl-l">Podmienky na uplatnenie zľavy</span><p class="zl-c">Po zadaní rodného čísla. Klient musí mať viac ako 65 rokov.</p></div><div><span class="zl-l">Kde sa zadáva</span><span class="zl-w">Po zadaní rodného čísla</span></div></div>
+        <div class="zl" data-s="zľava zľavy generali iné poistenie vozidlo"><h3>Generali</h3><div><span class="zl-l">Podmienky na uplatnenie zľavy</span><p class="zl-c">Klient má už uzatvorené iné poistenie v Generali (napr. poistenie vozidla).</p></div><div><span class="zl-l">Kde sa zadáva</span><span class="zl-w">Zadáva sa v sekcii ako kolaudácie pri otázke: máte iné poistenie?</span></div></div>
+        <div class="zl" data-s="zľava zľavy union zdravotné poistenie"><h3>Union</h3><div><span class="zl-l">Podmienky na uplatnenie zľavy</span><p class="zl-c">Klient má zdravotné poistenie v Union.</p></div><div><span class="zl-l">Kde sa zadáva</span><span class="zl-w">Zadáva sa v sekcii ako kolaudácie pri otázke: máte iné poistenie?</span></div></div>
+        <div class="zl" data-s="zľava zľavy uniqa bez podmienok"><h3>UNIQA</h3><div><span class="zl-l">Podmienky na uplatnenie zľavy</span><p class="zl-c">Bez akýchkoľvek dodatočných podmienok.</p></div><div><span class="zl-l">Kde sa zadáva</span><span class="zl-w">Zadáva sa v sekcii ako kolaudácia</span></div></div>
       </div>
     </div>
 
